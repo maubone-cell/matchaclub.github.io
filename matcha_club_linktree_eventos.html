@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>𝐌𝐚𝐭𝐜𝐡𝐚 𝐂𝐥𝐮𝐛 | Eventos &amp; Pop-ups · Zona Norte, Buenos Aires</title>
+  <meta name="description" content="Matcha Club (@matchaclub.ar) · Próximos eventos, pedidos y agenda por WhatsApp, carta de sabores y ritual en casa en Zona Norte, Buenos Aires." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Pinyon Script & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F6F4EE',
+            paper: '#FAF8F4',
+            wood: '#C5A582',
+            woodDark: '#9B7A56',
+            matcha: {
+              DEFAULT: '#2F462E',
+              dark: '#1F311E',
+              soft: '#E5EDE3',
+              muted: '#526750',
+            },
+            sakura: {
+              DEFAULT: '#EED3D9',
+              light: '#F7E7EB',
+              soft: '#FBF2F4',
+              accent: '#C98998',
+            },
+            line: '#E3DDD2',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Pinyon Script"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 8px 24px -10px rgba(47, 70, 46, 0.12)',
+            float: '0 16px 36px -14px rgba(47, 70, 46, 0.16)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F6F4EE;
+      color: #2F462E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle natural paper texture */
+    .paper-texture {
+      background-image: radial-gradient(rgba(47, 70, 46, 0.04) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    /* Smooth expandable accordion panels */
+    .expand-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .expand-panel.open {
+      grid-template-rows: 1fr;
+    }
+    .expand-inner {
+      overflow: hidden;
+    }
+
+    /* Tactile link-in-bio button motion */
+    .link-card {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .link-card:hover {
+      transform: translateY(-2px);
+    }
+    .link-card:active {
+      transform: scale(0.985);
+    }
+
+    /* Visual signifier for editable fields when Edit Mode is enabled */
+    body.edit-mode [data-editable] {
+      outline: 1.5px dashed rgba(47, 70, 46, 0.5);
+      outline-offset: 3px;
+      border-radius: 8px;
+      background-color: rgba(238, 211, 217, 0.35);
+      cursor: text;
+    }
+    body.edit-mode [data-editable]:focus {
+      outline: 2px solid #2F462E;
+      background-color: rgba(229, 237, 227, 0.55);
+    }
+
+    body:not(.edit-mode) .editor-only {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen paper-texture flex flex-col items-center justify-start py-5 px-4 sm:py-9">
+
+  <!-- Top Utility Bar: Edit Mode Toggle & Status -->
+  <div class="w-full max-w-[460px] mb-3 flex items-center justify-between gap-2 px-1">
+    <div id="statusIndicator" class="text-[11px] font-medium text-matcha-muted flex items-center gap-1.5">
+      <span class="w-2 h-2 rounded-full bg-matcha inline-block"></span>
+      <span id="statusText">Linktree activo · @matchaclub.ar</span>
+    </div>
+
+    <button
+      id="editModeToggleBtn"
+      type="button"
+      aria-pressed="false"
+      class="link-card inline-flex items-center gap-1.5 text-[11px] font-semibold text-matcha bg-paper hover:bg-sakura-soft border border-line px-3 py-1.5 rounded-full shadow-card cursor-pointer"
+    >
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 3.487a2.121 2.121 0 113 3L7.5 18.85l-4 1 1-4L16.862 3.487z" />
+      </svg>
+      <span id="editModeLabel">Editar página</span>
+    </button>
+  </div>
+
+  <!-- Lightweight Edit Mode Drawer (visible only while editing) -->
+  <section
+    id="editDrawer"
+    aria-label="Modo edición de Matcha Club"
+    class="editor-only w-full max-w-[460px] mb-4 bg-paper border border-matcha/30 rounded-2xl p-4 shadow-card space-y-3"
+  >
+    <div class="flex items-center justify-between gap-2">
+      <div>
+        <h2 class="text-xs font-bold text-matcha uppercase tracking-wider">Modo edición</h2>
+        <p class="text-[11px] text-matcha-muted">Tocá cualquier texto resaltado para editarlo en vivo.</p>
+      </div>
+      <button
+        id="resetBtn"
+        type="button"
+        class="link-card text-[11px] font-semibold text-matcha bg-cream hover:bg-sakura-soft border border-line px-2.5 py-1 rounded-lg cursor-pointer"
+      >
+        Restaurar
+      </button>
+    </div>
+
+    <div class="space-y-2 pt-2 border-t border-line text-xs">
+      <div>
+        <label for="waNumberField" class="block text-[11px] font-semibold text-matcha mb-1">
+          WhatsApp (pedidos y agenda de eventos, ej: 5491131964653)
+        </label>
+        <input
+          id="waNumberField"
+          type="text"
+          class="w-full bg-cream border border-line rounded-xl px-3 py-1.5 text-xs text-matcha focus:outline-none focus:border-matcha"
+        />
+      </div>
+
+      <div>
+        <label for="igLinkField" class="block text-[11px] font-semibold text-matcha mb-1">
+          Enlace de Instagram
+        </label>
+        <input
+          id="igLinkField"
+          type="url"
+          class="w-full bg-cream border border-line rounded-xl px-3 py-1.5 text-xs text-matcha focus:outline-none focus:border-matcha"
+        />
+      </div>
+
+      <div>
+        <label for="eventTagField" class="block text-[11px] font-semibold text-matcha mb-1">
+          Estado del próximo evento
+        </label>
+        <input
+          id="eventTagField"
+          type="text"
+          class="w-full bg-cream border border-line rounded-xl px-3 py-1.5 text-xs text-matcha focus:outline-none focus:border-matcha"
+        />
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 pt-2 border-t border-line">
+      <button
+        id="copySnapshotBtn"
+        type="button"
+        class="link-card flex-1 bg-matcha hover:bg-matcha-dark text-paper font-semibold text-[11px] py-2 px-3 rounded-xl cursor-pointer"
+      >
+        Copiar HTML actualizado
+      </button>
+      <button
+        id="doneEditingBtn"
+        type="button"
+        class="link-card bg-sakura-light hover:bg-sakura text-matcha font-semibold text-[11px] py-2 px-3 rounded-xl border border-sakura cursor-pointer"
+      >
+        Guardar y salir
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN LINKTREE CONTAINER -->
+  <main class="w-full max-w-[460px] bg-paper border border-line rounded-[32px] shadow-float px-5 py-7 sm:px-7 sm:py-9 relative overflow-hidden">
+    <!-- Subtle organic sakura & matcha glow -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-56 h-56 rounded-full bg-sakura-light/70 blur-2xl"></div>
+    <div class="pointer-events-none absolute top-52 -left-24 w-52 h-52 rounded-full bg-matcha-soft/60 blur-2xl"></div>
+
+    <!-- Top Location & Share Row -->
+    <div class="relative z-10 flex items-center justify-between gap-2 mb-6">
+      <span class="inline-flex items-center text-xs font-semibold text-matcha bg-cream border border-line px-3 py-1.5 rounded-full">
+        <span data-editable="locationBadge">📍 𝐙𝐨𝐧𝐚 𝐍𝐨𝐫𝐭𝐞, 𝐁𝐮𝐞𝐧𝐨𝐬 𝐀𝐢𝐫𝐞𝐬</span>
+      </span>
+
+      <button
+        id="shareLinkBtn"
+        type="button"
+        class="link-card inline-flex items-center gap-1.5 text-xs font-semibold text-matcha bg-cream hover:bg-sakura-soft border border-line px-3 py-1.5 rounded-full cursor-pointer shrink-0"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+        </svg>
+        <span id="shareLinkLabel">Compartir</span>
+      </button>
+    </div>
+
+    <!-- PROFILE HEADER WITH CIRCULAR LOGO BADGE -->
+    <header class="relative z-10 flex flex-col items-center text-center mb-7">
+      <!-- Circular Profile Badge embedding 9e9203bf-0fc1-4179-aad8-3de4c945935c_5.jpeg -->
+      <div class="relative mb-4">
+        <div class="w-28 h-28 rounded-full p-1 bg-gradient-to-b from-sakura via-wood/40 to-matcha/30 shadow-card">
+          <div class="w-full h-full rounded-full bg-cream border-2 border-paper overflow-hidden flex items-center justify-center relative">
+            <img
+              src="9e9203bf-0fc1-4179-aad8-3de4c945935c_5.jpeg"
+              alt="Logo Matcha Club"
+              onerror="this.style.display='none'; document.getElementById('logoFallback').classList.remove('hidden');"
+              class="w-full h-full object-cover scale-110"
+            />
+            <div id="logoFallback" class="hidden flex-col items-center justify-center px-2 text-matcha">
+              <span class="font-serif text-base font-semibold leading-tight">Matcha</span>
+              <span class="font-script text-xl leading-none -mt-1">Club</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h1
+        data-editable="profileTitle"
+        class="text-lg sm:text-xl font-bold text-matcha tracking-tight mb-1.5"
+      >𝐌𝐚𝐭𝐜𝐡𝐚 𝐂𝐥𝐮𝐛 | Eventos &amp; Pop-ups</h1>
+
+      <p
+        data-editable="profileHandle"
+        class="text-xs font-semibold text-woodDark mb-2.5"
+      >@matchaclub.ar</p>
+
+      <p
+        data-editable="profileBio"
+        class="text-xs sm:text-sm text-matcha-muted leading-relaxed max-w-[365px]"
+      >
+        Encuentros de matcha ceremonial, pop-ups de mañana, pedidos especiales y barras para eventos en Zona Norte.
+      </p>
+    </header>
+
+    <!-- LINKTREE CARDS & SECTIONS -->
+    <div class="relative z-10 space-y-3.5">
+
+      <!-- 1) PRÓXIMOS EVENTOS & POP-UPS (EXPANDABLE + WAITLIST) -->
+      <section aria-labelledby="eventsHeading" class="bg-cream border border-line rounded-2xl shadow-card overflow-hidden">
+        <button
+          id="eventsToggleBtn"
+          type="button"
+          aria-expanded="true"
+          aria-controls="eventsPanel"
+          class="link-card w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-sakura-soft/70 cursor-pointer"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-10 h-10 rounded-xl bg-sakura-light border border-sakura flex items-center justify-center text-matcha shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <h2 id="eventsHeading" class="text-sm font-bold text-matcha truncate">
+                <span data-editable="eventsCardTitle">Próximos eventos &amp; pop-ups</span>
+              </h2>
+              <p id="eventsStatusDisplay" class="text-[11px] font-medium text-matcha-muted truncate">
+                Próxima edición · Cupos limitados en Zona Norte
+              </p>
+            </div>
+          </div>
+
+          <svg
+            id="eventsChevron"
+            class="w-4 h-4 text-matcha shrink-0 transition-transform duration-300 rotate-180"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div id="eventsPanel" class="expand-panel open border-t border-line/80 bg-paper">
+          <div class="expand-inner">
+            <div class="p-4 space-y-3 text-xs">
+              <div class="bg-cream border border-line rounded-xl p-3 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p data-editable="nextPopUpTitle" class="font-bold text-matcha text-sm">
+                    Matcha Club Morning · Pop-Up
+                  </p>
+                  <span class="text-[10px] font-bold uppercase tracking-wider bg-sakura-light text-matcha px-2.5 py-0.5 rounded-full shrink-0">
+                    Zona Norte
+                  </span>
+                </div>
+                <p data-editable="nextPopUpDetails" class="text-[11px] font-medium text-woodDark">
+                  Sábado · 10:30 a 13:30 hs · San Isidro / Zona Norte
+                </p>
+                <p data-editable="nextPopUpDesc" class="text-matcha-muted leading-relaxed pt-1">
+                  Ritual de matcha ceremonial, vasos frutales fríos y rincón de cerámica en un encuentro íntimo. Anotate en la lista para recibir ubicación y acceso anticipado.
+                </p>
+              </div>
+
+              <form id="eventWaitlistForm" class="space-y-2" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input
+                    id="waitlistName"
+                    type="text"
+                    required
+                    placeholder="Tu nombre"
+                    class="w-full bg-cream border border-line rounded-xl px-3 py-2 text-xs text-matcha placeholder:text-matcha-muted/70 focus:outline-none focus:border-matcha"
+                  />
+                  <input
+                    id="waitlistContact"
+                    type="text"
+                    required
+                    placeholder="@instagram o WhatsApp"
+                    class="w-full bg-cream border border-line rounded-xl px-3 py-2 text-xs text-matcha placeholder:text-matcha-muted/70 focus:outline-none focus:border-matcha"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  class="link-card w-full bg-matcha hover:bg-matcha-dark text-paper font-semibold text-xs py-2.5 px-4 rounded-xl cursor-pointer"
+                >
+                  Anotarme a la lista de eventos
+                </button>
+                <p id="eventWaitlistMsg" class="text-[11px] font-semibold text-matcha hidden"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2) PEDIDOS Y AGENDA PARA EVENTOS POR WHATSAPP -->
+      <section aria-labelledby="whatsappHeading" class="bg-cream border border-line rounded-2xl shadow-card overflow-hidden">
+        <button
+          id="whatsappToggleBtn"
+          type="button"
+          aria-expanded="true"
+          aria-controls="whatsappPanel"
+          class="link-card w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-matcha-soft/60 cursor-pointer"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-10 h-10 rounded-xl bg-matcha text-paper flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <h2 id="whatsappHeading" class="text-sm font-bold text-matcha truncate">
+                <span data-editable="waCardTitle">Pedidos y agenda para eventos por WhatsApp</span>
+              </h2>
+              <p data-editable="waCardSubtitle" class="text-[11px] text-matcha-muted truncate">
+                Armá tu consulta o pedido y abrí WhatsApp listo para enviar
+              </p>
+            </div>
+          </div>
+
+          <svg
+            id="whatsappChevron"
+            class="w-4 h-4 text-matcha shrink-0 transition-transform duration-300 rotate-180"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div id="whatsappPanel" class="expand-panel open border-t border-line/80 bg-paper">
+          <div class="expand-inner">
+            <form id="whatsappSchedulerForm" class="p-4 space-y-2.5 text-xs" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label for="requestTypeSelect" class="block text-[11px] font-semibold text-matcha mb-1">Tipo de consulta</label>
+                  <select
+                    id="requestTypeSelect"
+                    class="w-full bg-cream border border-line rounded-xl px-3 py-2 text-xs font-medium text-matcha focus:outline-none focus:border-matcha"
+                  >
+                    <option value="Agenda de evento / barra privada">Agenda de evento / barra privada</option>
+                    <option value="Pedido especial / encargo">Pedido especial / encargo</option>
+                    <option value="Consulta de pop-up o taller">Consulta de pop-up o taller</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="flavorSelect" class="block text-[11px] font-semibold text-matcha mb-1">Preferencia de sabor</label>
+                  <select
+                    id="flavorSelect"
+                    class="w-full bg-cream border border-line rounded-xl px-3 py-2 text-xs font-medium text-matcha focus:outline-none focus:border-matcha"
+                  >
+                    <option value="Strawberry Matcha">Strawberry Matcha</option>
+                    <option value="Blueberry Matcha">Blueberry Matcha</option>
+                    <option value="Cherry Matcha">Cherry Matcha</option>
+                    <option value="Matcha ceremonial clásico">Matcha ceremonial clásico</option>
+                    <option value="Selección variada">Selección variada</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label for="clientNameInput" class="block text-[11px] font-semibold text-matcha mb-1">Tu nombre</label>
+                  <input
+                    id="clientNameInput"
+                    type="text"
+                    placeholder="Ej: Camila"
+                    class="w-full bg-cream border border-line rounded-xl px-3 py-2 text-xs text-matcha placeholder:text-matcha-muted/70 focus:outline-none focus:border-matcha"
+                  />
+                </div>
+
+                <div>
+                  <label for="preferredDateInput" class="block text-[11px] font-semibold text-matcha mb-1">Fecha o cantidad aprox.</label>
+                  <input
+                    id="preferredDateInput"
+                    type="text"
+                    placeholder="Ej: 24/01 · 20 personas o 6 vasos"
+                    class="w-full bg-cream border border-line rounded-xl px-3 py-2 text-xs text-matcha placeholder:text-matcha-muted/70 focus:outline-none focus:border-matcha"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="extraNotesInput" class="block text-[11px] font-semibold text-matcha mb-1">Zona o detalles adicionales</label>
+                <input
+                  id="extraNotesInput"
+                  type="text"
+                  placeholder="Ej: San Isidro / Martínez / Acassuso"
+                  class="w-full bg-cream border border-line rounded-xl px-3 py-2 text-xs text-matcha placeholder:text-matcha-muted/70 focus:outline-none focus:border-matcha"
+                />
+              </div>
+
+              <!-- Live WhatsApp Message Preview -->
+              <div class="bg-cream border border-dashed border-wood rounded-xl p-2.5">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-woodDark mb-1">Mensaje listo para enviar</p>
+                <p id="whatsappPreviewText" class="text-[11px] text-matcha leading-relaxed break-words"></p>
+              </div>
+
+              <button
+                id="sendWhatsappBtn"
+                type="submit"
+                class="link-card w-full inline-flex items-center justify-center gap-2 bg-matcha hover:bg-matcha-dark text-paper font-semibold text-xs py-2.5 px-4 rounded-xl cursor-pointer"
+              >
+                <span data-editable="waCtaLabel">Abrir WhatsApp · Pedir o agendar</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3) CARTA DE SABORES -->
+      <section aria-labelledby="menuHeading" class="bg-cream border border-line rounded-2xl p-4 shadow-card space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 id="menuHeading" class="text-sm font-bold text-matcha">
+              <span data-editable="menuTitle">Carta de sabores</span>
+            </h2>
+            <p data-editable="menuSubtitle" class="text-[11px] text-matcha-muted">
+              Tocá cualquier sabor para sumarlo directo a tu consulta de WhatsApp
+            </p>
+          </div>
+          <span class="text-[10px] font-bold uppercase tracking-wider bg-matcha-soft text-matcha px-2.5 py-1 rounded-full shrink-0">
+            Menú
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <!-- Strawberry Matcha -->
+          <button
+            type="button"
+            data-pick-flavor="Strawberry Matcha"
+            class="link-card text-left bg-paper hover:bg-sakura-soft border border-line rounded-xl p-3 cursor-pointer"
+          >
+            <div class="flex items-center justify-between gap-1 mb-0.5">
+              <span data-editable="flavor1Name" class="font-bold text-matcha">Strawberry Matcha</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-sakura border border-sakura-accent shrink-0"></span>
+            </div>
+            <p data-editable="flavor1Desc" class="text-[11px] text-matcha-muted leading-snug">
+              Frutilla fresca, leche fría, hielo y matcha ceremonial.
+            </p>
+          </button>
+
+          <!-- Blueberry Matcha -->
+          <button
+            type="button"
+            data-pick-flavor="Blueberry Matcha"
+            class="link-card text-left bg-paper hover:bg-matcha-soft/60 border border-line rounded-xl p-3 cursor-pointer"
+          >
+            <div class="flex items-center justify-between gap-1 mb-0.5">
+              <span data-editable="flavor2Name" class="font-bold text-matcha">Blueberry Matcha</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-400/70 shrink-0"></span>
+            </div>
+            <p data-editable="flavor2Desc" class="text-[11px] text-matcha-muted leading-snug">
+              Arándanos frescos, toque dulce suave y matcha batido.
+            </p>
+          </button>
+
+          <!-- Cherry Matcha -->
+          <button
+            type="button"
+            data-pick-flavor="Cherry Matcha"
+            class="link-card text-left bg-paper hover:bg-sakura-soft border border-line rounded-xl p-3 cursor-pointer"
+          >
+            <div class="flex items-center justify-between gap-1 mb-0.5">
+              <span data-editable="flavor3Name" class="font-bold text-matcha">Cherry Matcha</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-300 shrink-0"></span>
+            </div>
+            <p data-editable="flavor3Desc" class="text-[11px] text-matcha-muted leading-snug">
+              Cerezas frescas, nota veraniega y capas de matcha verde.
+            </p>
+          </button>
+
+          <!-- Matcha ceremonial -->
+          <button
+            type="button"
+            data-pick-flavor="Matcha ceremonial clásico"
+            class="link-card text-left bg-paper hover:bg-matcha-soft/60 border border-line rounded-xl p-3 cursor-pointer"
+          >
+            <div class="flex items-center justify-between gap-1 mb-0.5">
+              <span data-editable="flavor4Name" class="font-bold text-matcha">Matcha ceremonial</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-matcha shrink-0"></span>
+            </div>
+            <p data-editable="flavor4Desc" class="text-[11px] text-matcha-muted leading-snug">
+              Batido con chasen en cuenco cerámico, puro o latte.
+            </p>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4) TIENDA & RITUAL EN CASA (WAITLIST / PREVIEW) -->
+      <section aria-labelledby="shopHeading" class="bg-cream border border-line rounded-2xl p-4 shadow-card space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-paper border border-wood/50 flex items-center justify-center text-matcha shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+            </span>
+            <div>
+              <h2 id="shopHeading" class="text-sm font-bold text-matcha">
+                <span data-editable="shopTitle">Tienda &amp; ritual en casa</span>
+              </h2>
+              <p data-editable="shopSubtitle" class="text-[11px] text-matcha-muted">
+                Chasen, cerámica, latas de matcha y kits para preparar en casa
+              </p>
+            </div>
+          </div>
+
+          <span class="text-[10px] font-bold uppercase tracking-wider bg-sakura-light text-matcha px-2.5 py-0.5 rounded-full shrink-0">
+            Preview
+          </span>
+        </div>
+
+        <p data-editable="shopDesc" class="text-xs text-matcha-muted leading-relaxed">
+          Estamos preparando la tienda con piezas seleccionadas sobre lino y cerámica para llevar el ritual del club a tu casa.
+        </p>
+
+        <button
+          id="shopToggleBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="shopWaitlistPanel"
+          class="link-card w-full bg-paper hover:bg-sakura-soft text-matcha border border-line font-semibold text-xs py-2 px-4 rounded-xl cursor-pointer"
+        >
+          <span data-editable="shopBtnLabel">Unirme a la lista de adelanto</span>
+        </button>
+
+        <div id="shopWaitlistPanel" class="expand-panel">
+          <div class="expand-inner">
+            <form id="shopWaitlistForm" class="pt-1.5 space-y-2" novalidate>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="shopContactInput"
+                  type="text"
+                  required
+                  placeholder="Tu email o @instagram"
+                  class="flex-1 bg-paper border border-line rounded-xl px-3 py-2 text-xs text-matcha placeholder:text-matcha-muted/70 focus:outline-none focus:border-matcha"
+                />
+                <button
+                  type="submit"
+                  class="link-card bg-matcha hover:bg-matcha-dark text-paper font-semibold text-xs py-2 px-4 rounded-xl shrink-0 cursor-pointer"
+                >
+                  Avisarme
+                </button>
+              </div>
+              <p id="shopWaitlistMsg" class="text-[11px] font-semibold text-matcha hidden"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5) INSTAGRAM @matchaclub.ar -->
+      <a
+        id="instagramCardLink"
+        href="https://instagram.com/matchaclub.ar"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="link-card flex items-center justify-between gap-3 bg-sakura-soft hover:bg-sakura-light border border-sakura rounded-2xl px-4 py-3.5 shadow-card"
+      >
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-10 h-10 rounded-xl bg-sakura-light border border-sakura flex items-center justify-center text-matcha shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <span data-editable="igCardTitle" class="block text-sm font-bold text-matcha truncate">
+              Instagram · @matchaclub.ar
+            </span>
+            <span data-editable="igCardSubtitle" class="block text-[11px] text-matcha-muted truncate">
+              Feed, historias destacadas, pop-ups y detrás de barra
+            </span>
+          </div>
+        </div>
+
+        <svg class="w-4 h-4 text-matcha shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 mt-7 pt-4 border-t border-line text-center space-y-1">
+      <p data-editable="footerText" class="text-[11px] font-medium text-matcha-muted">
+        Matcha Club · Rituales, pop-ups &amp; comunidad
+      </p>
+      <p class="text-[10px] text-matcha-muted/80">📍 𝐙𝐨𝐧𝐚 𝐍𝐨𝐫𝐭𝐞, 𝐁𝐮𝐞𝐧𝐨𝐬 𝐀𝐢𝐫𝐞𝐬 · @matchaclub.ar</p>
+    </footer>
+  </main>
+
+  <!-- Accessible Floating Toast Notification (no alert()) -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-matcha-dark text-paper text-xs font-medium px-4 py-2.5 rounded-full shadow-float opacity-0 pointer-events-none transition-opacity duration-200 max-w-[90vw] text-center"
+  ></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'matcha_club_linktree_v1';
+
+      const defaults = {
+        fields: {
+          locationBadge: '📍 𝐙𝐨𝐧𝐚 𝐍𝐨𝐫𝐭𝐞, 𝐁𝐮𝐞𝐧𝐨𝐬 𝐀𝐢𝐫𝐞𝐬',
+          profileTitle: '𝐌𝐚𝐭𝐜𝐡𝐚 𝐂𝐥𝐮𝐛 | Eventos & Pop-ups',
+          profileHandle: '@matchaclub.ar',
+          profileBio: 'Encuentros de matcha ceremonial, pop-ups de mañana, pedidos especiales y barras para eventos en Zona Norte.',
+          eventsCardTitle: 'Próximos eventos & pop-ups',
+          nextPopUpTitle: 'Matcha Club Morning · Pop-Up',
+          nextPopUpDetails: 'Sábado · 10:30 a 13:30 hs · San Isidro / Zona Norte',
+          nextPopUpDesc: 'Ritual de matcha ceremonial, vasos frutales fríos y rincón de cerámica en un encuentro íntimo. Anotate en la lista para recibir ubicación y acceso anticipado.',
+          waCardTitle: 'Pedidos y agenda para eventos por WhatsApp',
+          waCardSubtitle: 'Armá tu consulta o pedido y abrí WhatsApp listo para enviar',
+          waCtaLabel: 'Abrir WhatsApp · Pedir o agendar',
+          menuTitle: 'Carta de sabores',
+          menuSubtitle: 'Tocá cualquier sabor para sumarlo directo a tu consulta de WhatsApp',
+          flavor1Name: 'Strawberry Matcha',
+          flavor1Desc: 'Frutilla fresca, leche fría, hielo y matcha ceremonial.',
+          flavor2Name: 'Blueberry Matcha',
+          flavor2Desc: 'Arándanos frescos, toque dulce suave y matcha batido.',
+          flavor3Name: 'Cherry Matcha',
+          flavor3Desc: 'Cerezas frescas, nota veraniega y capas de matcha verde.',
+          flavor4Name: 'Matcha ceremonial',
+          flavor4Desc: 'Batido con chasen en cuenco cerámico, puro o latte.',
+          shopTitle: 'Tienda & ritual en casa',
+          shopSubtitle: 'Chasen, cerámica, latas de matcha y kits para preparar en casa',
+          shopDesc: 'Estamos preparando la tienda con piezas seleccionadas sobre lino y cerámica para llevar el ritual del club a tu casa.',
+          shopBtnLabel: 'Unirme a la lista de adelanto',
+          igCardTitle: 'Instagram · @matchaclub.ar',
+          igCardSubtitle: 'Feed, historias destacadas, pop-ups y detrás de barra',
+          footerText: 'Matcha Club · Rituales, pop-ups & comunidad',
+        },
+        waNumber: '5491131964653',
+        igUrl: 'https://instagram.com/matchaclub.ar',
+        eventStatus: 'Próxima edición · Cupos limitados en Zona Norte',
+      };
+
+      let state = loadState();
+      let isEditing = false;
+
+      // DOM elements
+      const editModeToggleBtn = document.getElementById('editModeToggleBtn');
+      const editModeLabel = document.getElementById('editModeLabel');
+      const doneEditingBtn = document.getElementById('doneEditingBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const copySnapshotBtn = document.getElementById('copySnapshotBtn');
+      const statusText = document.getElementById('statusText');
+      const waNumberField = document.getElementById('waNumberField');
+      const igLinkField = document.getElementById('igLinkField');
+      const eventTagField = document.getElementById('eventTagField');
+      const eventsStatusDisplay = document.getElementById('eventsStatusDisplay');
+      const instagramCardLink = document.getElementById('instagramCardLink');
+      const shareLinkBtn = document.getElementById('shareLinkBtn');
+      const shareLinkLabel = document.getElementById('shareLinkLabel');
+      const toastBanner = document.getElementById('toastBanner');
+
+      // WhatsApp scheduler elements
+      const whatsappSchedulerForm = document.getElementById('whatsappSchedulerForm');
+      const requestTypeSelect = document.getElementById('requestTypeSelect');
+      const flavorSelect = document.getElementById('flavorSelect');
+      const clientNameInput = document.getElementById('clientNameInput');
+      const preferredDateInput = document.getElementById('preferredDateInput');
+      const extraNotesInput = document.getElementById('extraNotesInput');
+      const whatsappPreviewText = document.getElementById('whatsappPreviewText');
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            return {
+              fields: { ...defaults.fields },
+              waNumber: defaults.waNumber,
+              igUrl: defaults.igUrl,
+              eventStatus: defaults.eventStatus,
+            };
+          }
+          const parsed = JSON.parse(raw);
+          return {
+            fields: { ...defaults.fields, ...(parsed.fields || {}) },
+            waNumber: parsed.waNumber || defaults.waNumber,
+            igUrl: parsed.igUrl || defaults.igUrl,
+            eventStatus: parsed.eventStatus || defaults.eventStatus,
+          };
+        } catch (e) {
+          return {
+            fields: { ...defaults.fields },
+            waNumber: defaults.waNumber,
+            igUrl: defaults.igUrl,
+            eventStatus: defaults.eventStatus,
+          };
+        }
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          statusText.textContent = isEditing ? 'Editando · Guardado local' : 'Linktree activo · @matchaclub.ar';
+        } catch (e) {
+          statusText.textContent = 'Sin almacenamiento local disponible';
+        }
+      }
+
+      function showToast(message) {
+        toastBanner.textContent = message;
+        toastBanner.classList.remove('opacity-0', 'pointer-events-none');
+        toastBanner.classList.add('opacity-100');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toastBanner.classList.remove('opacity-100');
+          toastBanner.classList.add('opacity-0', 'pointer-events-none');
+        }, 2500);
+      }
+
+      function sanitizeHttpUrl(url, fallback) {
+        const clean = String(url || '').trim();
+        return /^https?:\/\//i.test(clean) ? clean : fallback;
+      }
+
+      function composeWhatsappMessage() {
+        const typeVal = requestTypeSelect.value;
+        const flavorVal = flavorSelect.value;
+        const nameVal = clientNameInput.value.trim();
+        const dateVal = preferredDateInput.value.trim();
+        const notesVal = extraNotesInput.value.trim();
+
+        const parts = [
+          `Hola Matcha Club! 👋 Quiero consultar por: ${typeVal}.`,
+          `Sabor: ${flavorVal}.`,
+        ];
+        if (nameVal) parts.push(`Nombre: ${nameVal}.`);
+        if (dateVal) parts.push(`Fecha / cantidad: ${dateVal}.`);
+        if (notesVal) parts.push(`Zona / notas: ${notesVal}.`);
+        parts.push('(Zona Norte, Buenos Aires)');
+
+        return parts.join(' ');
+      }
+
+      function updateWhatsappPreview() {
+        whatsappPreviewText.textContent = composeWhatsappMessage();
+      }
+
+      function applyStateToUI() {
+        document.querySelectorAll('[data-editable]').forEach((el) => {
+          const key = el.getAttribute('data-editable');
+          if (Object.prototype.hasOwnProperty.call(state.fields, key)) {
+            el.textContent = state.fields[key];
+          }
+        });
+
+        eventsStatusDisplay.textContent = state.eventStatus;
+        eventTagField.value = state.eventStatus;
+        waNumberField.value = state.waNumber;
+        igLinkField.value = state.igUrl;
+        instagramCardLink.href = sanitizeHttpUrl(state.igUrl, defaults.igUrl);
+      }
+
+      function setEditMode(enabled) {
+        isEditing = enabled;
+        document.body.classList.toggle('edit-mode', enabled);
+        editModeToggleBtn.setAttribute('aria-pressed', String(enabled));
+        editModeLabel.textContent = enabled ? 'Editando' : 'Editar página';
+        statusText.textContent = enabled ? 'Editando · Guardado local' : 'Linktree activo · @matchaclub.ar';
+
+        document.querySelectorAll('[data-editable]').forEach((el) => {
+          el.setAttribute('contenteditable', enabled ? 'true' : 'false');
+        });
+      }
+
+      // Inline editing listeners
+      document.querySelectorAll('[data-editable]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const key = el.getAttribute('data-editable');
+          state.fields[key] = el.textContent;
+          persistState();
+        });
+
+        el.addEventListener('click', (e) => {
+          if (isEditing) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        });
+      });
+
+      editModeToggleBtn.addEventListener('click', () => {
+        setEditMode(!isEditing);
+        showToast(isEditing ? 'Modo edición activado' : 'Cambios listos');
+      });
+
+      doneEditingBtn.addEventListener('click', () => {
+        setEditMode(false);
+        persistState();
+        showToast('Cambios guardados');
+      });
+
+      waNumberField.addEventListener('input', (e) => {
+        state.waNumber = e.target.value;
+        persistState();
+      });
+
+      igLinkField.addEventListener('input', (e) => {
+        state.igUrl = e.target.value;
+        instagramCardLink.href = sanitizeHttpUrl(state.igUrl, defaults.igUrl);
+        persistState();
+      });
+
+      eventTagField.addEventListener('input', (e) => {
+        state.eventStatus = e.target.value;
+        eventsStatusDisplay.textContent = state.eventStatus;
+        persistState();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        state = {
+          fields: { ...defaults.fields },
+          waNumber: defaults.waNumber,
+          igUrl: defaults.igUrl,
+          eventStatus: defaults.eventStatus,
+        };
+        applyStateToUI();
+        persistState();
+        showToast('Valores originales restaurados');
+      });
+
+      copySnapshotBtn.addEventListener('click', () => {
+        const clone = document.documentElement.cloneNode(true);
+        const cloneBody = clone.querySelector('body');
+        if (cloneBody) cloneBody.classList.remove('edit-mode');
+        clone.querySelectorAll('[data-editable]').forEach((el) => {
+          const key = el.getAttribute('data-editable');
+          if (Object.prototype.hasOwnProperty.call(state.fields, key)) {
+            el.textContent = state.fields[key];
+          }
+          el.removeAttribute('contenteditable');
+        });
+        const cloneIg = clone.querySelector('#instagramCardLink');
+        if (cloneIg) cloneIg.setAttribute('href', sanitizeHttpUrl(state.igUrl, defaults.igUrl));
+
+        const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const helper = document.createElement('textarea');
+        helper.value = fullHtml;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          document.execCommand('copy');
+          showToast('HTML actualizado copiado');
+        } catch (err) {
+          showToast('No se pudo copiar automáticamente');
+        }
+        document.body.removeChild(helper);
+      });
+
+      // Accordion toggles (disabled while editing text)
+      function bindAccordion(btnId, panelId, chevronId) {
+        const btn = document.getElementById(btnId);
+        const panel = document.getElementById(panelId);
+        const chevron = chevronId ? document.getElementById(chevronId) : null;
+
+        btn.addEventListener('click', () => {
+          if (isEditing) return;
+          const willOpen = !panel.classList.contains('open');
+          panel.classList.toggle('open', willOpen);
+          btn.setAttribute('aria-expanded', String(willOpen));
+          if (chevron) chevron.classList.toggle('rotate-180', willOpen);
+        });
+      }
+
+      bindAccordion('eventsToggleBtn', 'eventsPanel', 'eventsChevron');
+      bindAccordion('whatsappToggleBtn', 'whatsappPanel', 'whatsappChevron');
+      bindAccordion('shopToggleBtn', 'shopWaitlistPanel', null);
+
+      // Flavor quick-pick buttons sync with WhatsApp form
+      document.querySelectorAll('[data-pick-flavor]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (isEditing) return;
+          const flavor = btn.getAttribute('data-pick-flavor');
+          flavorSelect.value = flavor;
+          const whatsappPanel = document.getElementById('whatsappPanel');
+          const whatsappToggleBtn = document.getElementById('whatsappToggleBtn');
+          const whatsappChevron = document.getElementById('whatsappChevron');
+          whatsappPanel.classList.add('open');
+          whatsappToggleBtn.setAttribute('aria-expanded', 'true');
+          whatsappChevron.classList.add('rotate-180');
+          updateWhatsappPreview();
+          whatsappSchedulerForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          showToast(`Sabor seleccionado: ${flavor}`);
+        });
+      });
+
+      // Update live WhatsApp preview on input changes
+      [requestTypeSelect, flavorSelect, clientNameInput, preferredDateInput, extraNotesInput].forEach((input) => {
+        input.addEventListener('input', updateWhatsappPreview);
+        input.addEventListener('change', updateWhatsappPreview);
+      });
+
+      // Submit WhatsApp order / event schedule form
+      whatsappSchedulerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const digitsOnly = String(state.waNumber || '').replace(/[^\d]/g, '') || defaults.waNumber;
+        const encodedText = encodeURIComponent(composeWhatsappMessage());
+        const waUrl = `https://wa.me/${digitsOnly}?text=${encodedText}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        showToast('Abriendo WhatsApp con tu consulta lista');
+      });
+
+      // Event waitlist submission
+      const eventWaitlistForm = document.getElementById('eventWaitlistForm');
+      const waitlistName = document.getElementById('waitlistName');
+      const waitlistContact = document.getElementById('waitlistContact');
+      const eventWaitlistMsg = document.getElementById('eventWaitlistMsg');
+
+      eventWaitlistForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameVal = waitlistName.value.trim();
+        const contactVal = waitlistContact.value.trim();
+        if (!nameVal || !contactVal) {
+          eventWaitlistMsg.textContent = 'Completá tu nombre y @instagram o WhatsApp.';
+          eventWaitlistMsg.classList.remove('hidden');
+          return;
+        }
+        eventWaitlistMsg.textContent = `¡Listo, ${nameVal}! Quedaste anotado/a para el próximo pop-up en Zona Norte.`;
+        eventWaitlistMsg.classList.remove('hidden');
+        eventWaitlistForm.reset();
+        showToast('Anotado en la lista de eventos');
+      });
+
+      // Shop / home ritual waitlist submission
+      const shopWaitlistForm = document.getElementById('shopWaitlistForm');
+      const shopContactInput = document.getElementById('shopContactInput');
+      const shopWaitlistMsg = document.getElementById('shopWaitlistMsg');
+
+      shopWaitlistForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const contactVal = shopContactInput.value.trim();
+        if (!contactVal) {
+          shopWaitlistMsg.textContent = 'Ingresá tu email o @usuario para avisarte.';
+          shopWaitlistMsg.classList.remove('hidden');
+          return;
+        }
+        shopWaitlistMsg.textContent = '¡Sumado! Te avisamos cuando abra la tienda y el ritual en casa.';
+        shopWaitlistMsg.classList.remove('hidden');
+        shopWaitlistForm.reset();
+        showToast('Sumado a la lista de Tienda & ritual en casa');
+      });
+
+      // Share link button
+      shareLinkBtn.addEventListener('click', () => {
+        const tempInput = document.createElement('input');
+        tempInput.value = window.location.href;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          shareLinkLabel.textContent = 'Copiado';
+          showToast('Enlace de Matcha Club copiado');
+          setTimeout(() => {
+            shareLinkLabel.textContent = 'Compartir';
+          }, 2000);
+        } catch (err) {
+          showToast('Copiá el enlace desde la barra del navegador');
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      // Initialize UI
+      applyStateToUI();
+      setEditMode(false);
+      updateWhatsappPreview();
+    })();
+  </script>
+</body>
+</html>
